@@ -404,3 +404,144 @@ body.hovered .cursor-outline {
     gap: 15px;
   }
 }
+                                                              /*contact*/
+.contact-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  scroll-margin-top: 100px;
+}
+
+/* කොටස් දෙක දෙපැත්තට බෙදීම */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; /* දකුණු පසට තරමක් වැඩි ඉඩක් */
+  gap: 50px;
+  align-items: flex-start;
+}
+
+/* --- වම් පස (Contact Info) --- */
+.contact-info h3 {
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.contact-info p {
+  color: #a0a5b5;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.info-item i {
+  font-size: 1.5rem;
+  color: #61dafb;
+  width: 30px;
+  text-align: center;
+}
+
+/* ලින්ක්ස් සඳහා hover effect (LinkedIn, GitHub) */
+.link-item {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.link-item:hover {
+  transform: translateX(10px); /* මවුස් එක ගෙනිච්චම දකුණට ලිස්සනවා */
+  color: #61dafb;
+}
+
+/* --- දකුණු පස (Contact Form) --- */
+.contact-form-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 40px 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  color: #a0a5b5;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Input සහ Textarea පෙනුම */
+.contact-form input,
+.contact-form textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Type කරන විට (Focus) නිල් පාටින් border එක දිලිසීම */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #61dafb;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 10px rgba(97, 218, 251, 0.2);
+}
+
+/* Send Button එක */
+.submit-btn {
+  background: linear-gradient(110deg, #00f0ff, #007acc); /* අලංකාර Gradient වර්ණයක් */
+  color: #0b0c10;
+  border: none;
+  border-radius: 30px;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3);
+}
+
+/* Mobile Phones සඳහා අනුගත කිරීම */
+@media (max-width: 768px) {
+  .contact-container {
+    grid-template-columns: 1fr; /* තිරය කුඩා නම් කොටස් දෙක උඩ සහ පහළට පෙන්වයි */
+  }
+}
