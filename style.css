@@ -7,9 +7,21 @@
 }
 
 body {
-  background-color: #000000;
+  background-color: #07090e;
   color: #ffffff;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Canvas Setup */
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -3;
+  pointer-events: none;
 }
 
 #bg-canvas {
@@ -18,14 +30,59 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -1;
+  z-index: -2;
+  pointer-events: none;
 }
+
+/* Moving Glowing Blobs Overlay */
+.glow-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background: 
+      radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(255, 0, 127, 0.12) 0%, transparent 50%);
+  filter: blur(80px);
+  animation: pulseGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% {
+      transform: scale(1) translate(0, 0);
+      opacity: 0.8;
+  }
+  50% {
+      transform: scale(1.1) translate(-20px, 15px);
+      opacity: 1;
+  }
+  100% {
+      transform: scale(0.95) translate(20px, -15px);
+      opacity: 0.7;
+  }
+}
+
+/* Scroll Reveal 3D Effects */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px) scale(0.96);
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 section {
   scroll-margin-top: 100px; 
-}
+} 
 
-
-                                  /* Navbar */
+/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -48,7 +105,7 @@ section {
 }
 .nav-links a:hover { color: #00f0ff; }
 
-                                   /* Hero Layout */
+/* Hero Layout */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -87,7 +144,7 @@ h1 {
   margin-bottom: 10px;
 }
 
-                                 /* Typewriter Effect Styles */
+/* Typewriter Effect Styles */
 .typewriter-container {
   font-size: 1.6rem;
   font-weight: 600;
@@ -108,7 +165,7 @@ h1 {
 
 .gradient-text {
   background: linear-gradient(135deg, #00f0ff, #ff007f);
- -webkit-background-clip: text;
+  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -117,7 +174,6 @@ p {
   font-size: 1.1rem;
   max-width: 1500px;
   margin-bottom: 40px;
-  padding: 30px
 }
 
 .para-one {
@@ -125,8 +181,8 @@ p {
   font-size: 1.1rem;
   max-width: 1500px;
   margin-bottom: 40px;
-  
 }
+
 .btn {
   padding: 14px 32px;
   border: none;
@@ -135,9 +191,16 @@ p {
   font-weight: 600;
   border-radius: 30px;
   box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  margin-right: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-                                /* Profile Image Frame */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.7);
+}
+
+/* Profile Image Frame */
 .hero-image-wrapper {
   position: relative;
   width: 340px;
@@ -192,8 +255,8 @@ p {
   opacity: 0.8;
   transform: scale(1.05);
 }
-                                                  /* Aboyt Me*/
-/* --- ප්‍රධාන Layout එක --- */
+
+/* About Me */
 .about-clean-section {
   max-width: 1150px;
   margin: 0 auto;
@@ -214,7 +277,6 @@ p {
   justify-content: center;
 }
 
-/* Code Editor එක වටා ඇති ආලෝකය */
 .image-glow {
   position: absolute;
   width: 350px;
@@ -229,7 +291,6 @@ p {
   transform: translate(-50%, -50%);
 }
 
-/* --- Code Editor Window සහ Python වර්ණ --- */
 .code-window {
   width: 100%;
   max-width: 450px;
@@ -272,13 +333,11 @@ p {
   color: #d4d4d4;
 }
 
-/* Python Syntax Highlighting */
 .py-keyword { color: #569cd6; font-weight: bold; }
 .py-class { color: #4ec9b0; }
 .py-func { color: #dcdcaa; }
 .py-string { color: #ce9178; }
 
-/* --- Typing Animation (අකුරු ලියවෙන කොටස) --- */
 .type-line {
   overflow: hidden;
   white-space: nowrap;
@@ -286,7 +345,6 @@ p {
   border-right: none; 
 }
 
-/* පේළියෙන් පේළියට වෙලාව (Delay) ලබා දීම */
 .delay-1 { animation: typing 0.8s steps(30, end) 0.5s forwards; }
 .delay-2 { animation: typing 0.8s steps(30, end) 1.5s forwards; }
 .delay-3 { animation: typing 0.8s steps(30, end) 2.5s forwards; }
@@ -302,19 +360,12 @@ p {
   to { width: 100%; }
 }
 
-/* ලියවෙන කොට දිලිසෙන කර්සර් එක (Blinking Cursor) */
 .cursor {
   animation: blink 1s step-end infinite;
   color: #fff;
   font-weight: bold;
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* --- දකුණු පස (Text & Button) --- */
 .about-text-side {
   flex: 1.2;
 }
@@ -364,7 +415,6 @@ p {
   text-decoration: none;
   transition: all 0.3s ease;
   border: none;
-  cursor: pointer;
 }
 
 .btn-download-cv:hover {
@@ -372,7 +422,6 @@ p {
   box-shadow: 0 10px 25px rgba(0, 240, 255, 0.4);
 }
 
-/* ෆෝන් එකකින් බලන විට (Mobile Responsive) */
 @media (max-width: 900px) {
   .about-clean-container {
     flex-direction: column;
@@ -385,12 +434,13 @@ p {
     text-align: justify;
   }
 }
-                                    /* Custom Cursor Styles */
+
+/* Custom Cursor Styles */
 .cursor-dot {
   width: 10px;
   height: 10px;
   background-color: #00f0ff;
-  border-radius:50%;
+  border-radius: 50%;
   position: fixed;
   top: 0;
   left: 0;
@@ -426,15 +476,14 @@ body.hovered .cursor-outline {
   border-color: #ff007f;
   background-color: rgba(255, 0, 127, 0.08);
 }
-                                                  /* My Skills & tools*/
 
+/* Skills Section */
 .skills-section {
   max-width: 1100px;
   margin: 0 auto;
 }
 
 .section-title {
-  
   background: linear-gradient(130deg, #00f0ff 40%, #ff007f 50% );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -443,18 +492,21 @@ body.hovered .cursor-outline {
   margin-bottom: 50px;
   font-weight: 700;
 }
+
 .skills-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
 }
+
 .category-box {
-  background: linear-gradient(135deg, #00eeff5e, #ff008079);
+  background: linear-gradient(135deg, rgba(0, 238, 255, 0.1), rgba(255, 0, 128, 0.1));
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 30px;
   backdrop-filter: blur(10px);
 }
+
 .category-title {
   font-size: 1.4rem;
   margin-bottom: 25px;
@@ -463,11 +515,13 @@ body.hovered .cursor-outline {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 15px;
 }
+
 .skill-list {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
+
 .skill-item {
   display: flex;
   align-items: center;
@@ -476,46 +530,45 @@ body.hovered .cursor-outline {
   background: rgba(255, 255, 255, 0.02);
   border-radius: 12px;
   transition: all 0.3s ease;
-  cursor: pointer;
 }
-.skill-item i {
-  font-size: 2.2rem;
-}
-.skill-item span {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
+
+.skill-item i { font-size: 2.2rem; }
+.skill-item span { font-size: 1.1rem; font-weight: 600; }
+
 .skill-item:hover {
   background: rgba(255, 255, 255, 0.08);
   transform: translateX(10px);
   border-left: 3px solid #61dafb;
 }
+
 @media (max-width: 900px) {
   .skills-container {
     grid-template-columns: repeat(1, 1fr);
   }
 }
-                                                            /*Education*/
-                                                            
+
+/* Education */
 .education-section {
   max-width: 900px;
   margin: 0 auto;
   padding: 50px 20px;
   scroll-margin-top: 100px;
-}  
+}
+
 .timeline-container {
   position: relative;
   margin-left: 20px; 
   padding-left: 40px;
   border-left: 3px solid rgba(97, 218, 251, 0.4); 
-}                                                      
+}
+
 .timeline-item {
   position: relative;
   margin-bottom: 50px;
 }
-.timeline-item:last-child {
-  margin-bottom: 0;
-}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
 .timeline-dot {
   position: absolute;
   left: -49px; 
@@ -526,6 +579,7 @@ body.hovered .cursor-outline {
   background: #61dafb;
   box-shadow: 0 0 12px #61dafb;
 }
+
 .timeline-content {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -537,11 +591,13 @@ body.hovered .cursor-outline {
   gap: 25px;
   align-items: flex-start;
 }
+
 .timeline-item:hover .timeline-content {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(97, 218, 251, 0.3);
   transform: translateX(10px); 
 }
+
 .card-logo {
   flex-shrink: 0;
   width: 75px;
@@ -555,14 +611,15 @@ body.hovered .cursor-outline {
   overflow: hidden;
   padding: 5px; 
 }
+
 .card-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain; 
 }
-.card-text {
-  flex-grow: 1;
-}
+
+.card-text { flex-grow: 1; }
+
 .timeline-year {
   display: inline-block;
   background: rgba(97, 218, 251, 0.15);
@@ -573,30 +630,19 @@ body.hovered .cursor-outline {
   font-weight: 700;
   margin-bottom: 15px;
 }
-.timeline-title {
-  font-size: 1.3rem;
-  color: #fff;
-  margin: 0 0 5px 0;
-}
-.timeline-subtitle {
-  font-size: 0.95rem;
-  color: #a0a5b5;
-  font-weight: 400;
-  margin: 0 0 12px 0;
-}
-.card-text p {
-  color: #8b8e99;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: 0;
-}
+
+.timeline-title { font-size: 1.3rem; color: #fff; margin: 0 0 5px 0; }
+.timeline-subtitle { font-size: 0.95rem; color: #a0a5b5; font-weight: 400; margin: 0 0 12px 0; }
+.card-text p { color: #8b8e99; font-size: 0.95rem; line-height: 1.6; margin: 0; }
+
 @media (max-width: 600px) {
   .timeline-content {
     flex-direction: column;
     gap: 15px;
   }
 }
-                                                              /*contact*/
+
+/* Contact */
 .contact-section {
   max-width: 1000px;
   margin: 0 auto;
@@ -604,26 +650,15 @@ body.hovered .cursor-outline {
   scroll-margin-top: 100px;
 }
 
-/* කොටස් දෙක දෙපැත්තට බෙදීම */
 .contact-container {
   display: grid;
-  grid-template-columns: 1fr 1.2fr; /* දකුණු පසට තරමක් වැඩි ඉඩක් */
+  grid-template-columns: 1fr 1.2fr;
   gap: 50px;
   align-items: flex-start;
 }
 
-/* --- වම් පස (Contact Info) --- */
-.contact-info h3 {
-  font-size: 1.8rem;
-  color: #fff;
-  margin-bottom: 15px;
-}
-
-.contact-info p {
-  color: #a0a5b5;
-  line-height: 1.6;
-  margin-bottom: 30px;
-}
+.contact-info h3 { font-size: 1.8rem; color: #fff; margin-bottom: 15px; }
+.contact-info p { color: #a0a5b5; line-height: 1.6; margin-bottom: 30px; }
 
 .info-list {
   display: flex;
@@ -646,18 +681,16 @@ body.hovered .cursor-outline {
   text-align: center;
 }
 
-/* ලින්ක්ස් සඳහා hover effect (LinkedIn, GitHub) */
 .link-item {
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .link-item:hover {
-  transform: translateX(10px); /* මවුස් එක ගෙනිච්චම දකුණට ලිස්සනවා */
+  transform: translateX(10px);
   color: #61dafb;
 }
 
-/* --- දකුණු පස (Contact Form) --- */
 .contact-form-box {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -685,7 +718,6 @@ body.hovered .cursor-outline {
   font-weight: 600;
 }
 
-/* Input සහ Textarea පෙනුම */
 .contact-form input,
 .contact-form textarea {
   background: rgba(255, 255, 255, 0.05);
@@ -699,7 +731,6 @@ body.hovered .cursor-outline {
   transition: all 0.3s ease;
 }
 
-/* Type කරන විට (Focus) නිල් පාටින් border එක දිලිසීම */
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: #61dafb;
@@ -707,16 +738,14 @@ body.hovered .cursor-outline {
   box-shadow: 0 0 10px rgba(97, 218, 251, 0.2);
 }
 
-/* Send Button එක */
 .submit-btn {
-  background: linear-gradient(110deg, #00f0ff, #007acc); /* අලංකාර Gradient වර්ණයක් */
+  background: linear-gradient(110deg, #00f0ff, #007acc);
   color: #0b0c10;
   border: none;
   border-radius: 30px;
   padding: 15px;
   font-size: 1.1rem;
   font-weight: 700;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -731,9 +760,8 @@ body.hovered .cursor-outline {
   box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3);
 }
 
-/* Mobile Phones සඳහා අනුගත කිරීම */
 @media (max-width: 768px) {
   .contact-container {
-    grid-template-columns: 1fr; /* තිරය කුඩා නම් කොටස් දෙක උඩ සහ පහළට පෙන්වයි */
+    grid-template-columns: 1fr;
   }
 }

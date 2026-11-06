@@ -5,32 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshan Peiris</title>
 
-                                                          <!-- css linl & Fonts-->
+      <!-- Google Fonts -->                                            
+      <link  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-     <link  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-                                                        <!--skill icone pack-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-    
-                                                          <!-- Three.js Library -->
+      <!-- css linK -->
+      <link rel="stylesheet" href="style.css">
+      
+      <!-- DevIcon Pack -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-                                                          <!--contact icon pack link-->
-</head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <!--s FontAwesome Icon Pack-->
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  
+      <!-- Three.js Library -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+</head>
 <body>
+      <!-- Background Canvas Animation Layer -->
+      <canvas id="bgCanvas"></canvas>
+      <div class="glow-overlay"></div>
+       <canvas id="bg-canvas"></canvas>                                                  
+                                                      
+      <!-- Custom Glowing Cursor -->
+      <div class="cursor-dot" id="cursor-dot"></div>
+      <div class="cursor-outline" id="cursor-outline"></div>
 
-                                                          <!-- Background 3D Canvas -->
-                                                           
-  <canvas id="bg-canvas"></canvas>
-
-                                                          <!-- Custom Glowing Cursor -->
-
-            <div class="cursor-dot" id="cursor-dot"></div>
-            <div class="cursor-outline" id="cursor-outline"></div>
-
-                                                           <!-- Navigation -->
-
-       <nav class="navbar">
+      <!-- Navigation -->
+      <nav class="navbar">
             <div class="logo">Lakshan Peiris<span>.</span></div>
             <div class="nav-links">
                 <a href="#home">Home</a>
@@ -40,306 +42,275 @@
                 <a href="#education">Education</a>
                 <a href="#contact">Contact</a>
             </div>
-       </nav>  
+      </nav>  
 
-                                                             <!-- Hero section -->  
-
-       <section   ion id="home" class="hero">
-         <div class="hero-container">
-
-                                                               <!-- Text Side -->
-
-            <div class="hero-content">
-                <span class="badge hover-target">Software & Intelligent Systems Undergraduate</span>
-                <h1>Hi, I'm <br><span class="gradient-text">Lakshan Tharindu Peiris</span></h1>
+      <!-- Hero section -->  
+      <section id="home" class="hero reveal">
+          <div class="hero-container">
+               <!-- Text Side -->
+               <div class="hero-content">
+                    <span class="badge hover-target">Software & Intelligent Systems Undergraduate</span>
+                    <h1>Hi, I'm <br><span class="gradient-text">Lakshan Tharindu Peiris</span></h1>
              
-                                                                <!-- Typewriter Effect -->
-           
-                 <h3 class="typewriter-container">I am a <span id="typewriter-text" class="gradient-text"></span><span class="blink-cursor">|</span></h3>
-                 <p class="para-one">As an undergraduate at the University of Vocational Technology, I have a keen interest in creating intelligent software and modern, web-based software experiences.</p>
-                 <button class="btn hover-target" id="pulse-trigger" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View Projects</button>
-                 <button class="btn hover-target" id="pulse-trigger" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">contact Me</button>
-            </div>      
+                    <!-- Typewriter Effect -->
+                    <h3 class="typewriter-container">I am a <span id="typewriter-text" class="gradient-text"></span><span class="blink-cursor">|</span></h3>
+                    <p class="para-one">As an undergraduate at the University of Vocational Technology, I have a keen interest in creating intelligent software and modern, web-based software experiences.</p>
+                    <button class="btn hover-target" id="pulse-trigger" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View Projects</button>
+                    <button class="btn hover-target" id="pulse-trigger" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">contact Me</button>
+               </div>      
                 
-                                                                  <!-- Profile Image Side -->
-
-              <div class="hero-image-wrapper hover-target">
+               <!-- Profile Image Side -->
+               <div class="hero-image-wrapper hover-target">
                  <div class="image-glow-ring"></div>
                  <div class="image-frame">
                     <img src="profile.jpeg" alt="Lakshan Tharudu Peiris" id="profile-img">
                  </div>
               </div> 
-           </div>
-       </section>
+         </div>
+      </section>
 
-                                                                         <!--About me-->
-<section id="about" class="about-clean-section">
-  <h2 class="section-title">About Me</h2>
+      <!--About me-->
+      <section id="about" class="about-clean-section">
+          <h2 class="section-title">About Me</h2>
 
-  <div class="about-clean-container">
-    
-    
-    <div class="about-image-side">
-      <div class="image-glow"></div>
+          <div class="about-clean-container">
+             <div class="about-image-side">
+                 <div class="image-glow"></div>
       
-      <div class="code-window">
-        <div class="window-header">
-          <div class="window-dots">
-            <span class="dot close"></span>
-            <span class="dot minimize"></span>
-            <span class="dot maximize"></span>
-          </div>
-          <div class="window-title">about_lakshan.py</div>
-        </div>
+                <div class="code-window">
+                    <div class="window-header">
+                         <div class="window-dots">
+                               <span class="dot close"></span>
+                               <span class="dot minimize"></span>
+                               <span class="dot maximize"></span>
+                          </div>
+                          <div class="window-title">about_lakshan.py</div>
+                    </div>
         
-        <div class="window-body">
-       
-          <div class="type-line delay-1"><span class="py-keyword">class</span> <span class="py-class">LakshanPeiris</span>:</div>
-          <div class="type-line delay-2">&nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">def</span> <span class="py-func">__init__</span>(self):</div>
-          <div class="type-line delay-3">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.role = <span class="py-string">"Undergraduate"</span></div>
-          <div class="type-line delay-4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.degree = <span class="py-string">"Software & Intelligent Systems"</span></div>
-          <div class="type-line delay-5">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.university = <span class="py-string">"UOVT, Sri Lanka"</span></div>
-          <div class="type-line delay-6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.skills = [<span class="py-string">"Python"</span>, <span class="py-string">"C++"</span>, <span class="py-string">"JS"</span>]</div>
-          <div class="type-line delay-7"></div>
-          <div class="type-line delay-8">&nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">def</span> <span class="py-func">get_vision</span>(self):</div>
-          <div class="type-line delay-9">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">return</span> <span class="py-string">"Innovate & Build Solutions"</span><span class="cursor">|</span></div>
-        </div>
-      </div>
-    </div>
-
-    
-    <div class="about-text-side">
-      <h3>Hello! I'm <span class="highlight-name">Lakshan Peiris</span></h3>
-      <h4 class="role-title">Software & Intelligent Systems Undergraduate</h4>
-      
-      <p>
-        I am currently pursuing my Bachelor of Technology degree at the University of Vocational Technology (UOVT) Sri Lanka. I have a deep passion for technology and enjoy creating software solutions that are both creative and useful.
-      </p>
-      
-      <p>
-        My background as a student leader and media unit head has shaped my communication and teamwork skills. I strongly believe that real innovation comes from combining creativity with technical expertise, and I am excited to keep learning and growing in this field.
-      </p>
-      
-      <div class="about-actions">
-        
-        <a href="Lakshan_CV.pdf" class="btn-download-cv" download>
-          Download CV <i class="fa-solid fa-download"></i>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
- 
-                                                                          <!--Skills-->
-        <section class="skills-section" id="skills" >
-          <h2 class="section-title">My Skills & tools</h2>
-            <div class="skills-container">
-              <div class="category-box">
-                <h3 class="category-title">Languages</h3>
-              <div class="skill-list">
-                                                                        <!--box1-->
-              <div class="skill-item">
-                 <i class="devicon-python-plain-wordmark colored"></i>
-                 <span>Python</span>
+                     <div class="window-body">
+                        <div class="type-line delay-1"><span class="py-keyword">class</span> <span class="py-class">LakshanPeiris</span>:</div>
+                        <div class="type-line delay-2">&nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">def</span> <span class="py-func">__init__</span>(self):</div>
+                        <div class="type-line delay-3">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.role = <span class="py-string">"Undergraduate"</span></div>
+                        <div class="type-line delay-4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.degree = <span class="py-string">"Software & Intelligent Systems"</span></div>
+                        <div class="type-line delay-5">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.university = <span class="py-string">"UOVT, Sri Lanka"</span></div>
+                        <div class="type-line delay-6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.skills = [<span class="py-string">"Python"</span>, <span class="py-string">"C++"</span>, <span class="py-string">"JS"</span>]</div>
+                        <div class="type-line delay-7"></div>
+                        <div class="type-line delay-8">&nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">def</span> <span class="py-func">get_vision</span>(self):</div>
+                        <div class="type-line delay-9">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">return</span> <span class="py-string">"Innovate & Build Solutions"</span><span class="cursor">|</span></div>
+                    </div>
+                </div>
               </div>
-               <div class="skill-item">
+
+    
+               <div class="about-text-side" >
+                   <h3>Hello! I'm <span class="highlight-name">Lakshan Peiris</span></h3>
+                   <h4 class="role-title">Software & Intelligent Systems Undergraduate</h4>
+                
+                  <p>
+                      I am currently pursuing my Bachelor of Technology degree at the University of Vocational Technology (UOVT) Sri Lanka. I have a deep passion for technology and enjoy creating software solutions that are both creative and useful.
+                  </p>
+      
+                  <p>
+                      My background as a student leader and media unit head has shaped my communication and teamwork skills. I strongly believe that real innovation comes from combining creativity with technical expertise, and I am excited to keep learning and growing in this field.
+                  </p>
+      
+                  <div class="about-actions">
+                    <a href="Lakshan_CV.pdf" class="btn-download-cv" download>
+                        Download CV <i class="fa-solid fa-download"></i>
+                    </a>
+                  </div>
+                </div>
+            </div>
+    </section>
+ 
+    <!--Skills-->
+    <section class="skills-section reveal" id="skills" >
+          <h2 class="section-title">My Skills & tools</h2>
+          <div class="skills-container">
+             <div class="category-box">
+                <h3 class="category-title">Languages</h3>
+                <div class="skill-list">
+                <!--box1-->
+                <div class="skill-item hover-taeget">
+                    <i class="devicon-python-plain-wordmark colored"></i>
+                    <span>Python</span>
+               </div>
+               <div class="skill-item hover-taeget">
                  <i class="devicon-cplusplus-plain colored"></i>
                  <span>c++</span>
-              </div>
-              <div class="skill-item">
+               </div>
+               <div class="skill-item hover-taeget">
                  <i class="devicon-html5-plain-wordmark colored"></i>
                  <span>Html</span>
-              </div>
-              <div class="skill-item">
+               </div>
+               <div class="skill-item hover-taeget">
                   <i class="devicon-css3-plain colored"></i>
                   <span>CSS3</span>
-             </div>
-              <div class="skill-item">
-                 <i class="devicon-javascript-plain colored"></i>
-                 <span>JavaScript</span>
+               </div>
+               <div class="skill-item hover-taeget">
+                  <i class="devicon-javascript-plain colored"></i>
+                  <span>JavaScript</span>
               </div>
-              <div class="skill-item">
-                <i class="devicon-mysql-plain-wordmark colored"></i>
-                <span>MY SQL</span>
-             </div>
+              <div class="skill-item hover-taeget">
+                  <i class="devicon-mysql-plain-wordmark colored"></i>
+                  <span>MY SQL</span>
               </div>
-              </div>
-                                                                      <!--box2-->
-             
-              <div class="category-box">
-                <h3 class="category-title">Tools & IDE</h3>
-              <div class="skill-list">
+           </div>
+        </div>
 
-               <div class="skill-item">
-                <i class="devicon-github-original"></i>
-                <span>GitHub</span>
-              </div>
+               <!--box2-->
+              <div class="category-box reveal">
+                 <h3 class="category-title">Tools & IDE</h3>
+                 <div class="skill-list">
+                 <div class="skill-item hover-taeget">
+                     <i class="devicon-github-original"></i>
+                     <span>GitHub</span>
+                 </div>
+                 <div class="skill-item hover-taeget">
+                     <i class="devicon-git-plain colored"></i>
+                     <span>Git</span>
+                 </div>
+                 <div class="skill-item hover-taeget">
+                     <i class="devicon-vscode-plain colored"></i>
+                     <span>VS Code</span>
+                 </div>
+               </div>
+            </div>
               
-               <div class="skill-item">
-                <i class="devicon-git-plain colored"></i>
-                <span>Git</span>
-              </div>
-              <div class="skill-item">
-                <i class="devicon-vscode-plain colored"></i>
-                <span>VS Code</span>
-              </div>
-              </div>
-              </div>
-              
-                                                                              <!--box3-->
+              <!--box3-->
               <div class="category-box">
-                <h3 class="category-title">Frameworks & Others</h3>
-              <div class="skill-list">
-
-              <div class="skill-item">
-                <i class="devicon-react-original colored"></i>
-                <span>React</span>
+                  <h3 class="category-title">Frameworks & Others</h3>
+                  <div class="skill-list">
+                    <div class="skill-item hover-taeget">
+                        <i class="devicon-react-original colored"></i>
+                        <span>React</span>
+                    </div>
+                    <div class="skill-item hover-taeget">
+                          <i class="devicon-nodejs-plain colored"></i>
+                          <span>Node.js</span>
+                    </div>
+                 </div>
               </div>
-              <div class="skill-item">
-                <i class="devicon-nodejs-plain colored"></i>
-                <span>Node.js</span>
-              </div>
             </div>
-            </div>
-            </div>
-        </section>
+     </section>
 
-                                                                          <!--Projects-->
+     <!--Projects-->
         <section id="projects" class="projects-section">
           <h2 class="section-title">My Projects</h2>
         </section>
-
-                                                                          <!--Education-->
+     <!--Education-->
         <section id="education" class="education-section">
         <h2 class="section-title">Education</h2>
 
-        <div class="timeline-container">
+          <!-- 1. University (Present) -->
+          <div class="timeline-container">   
+              <div class="timeline-item reveal">                   
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content hover-target">
+                    <div class="card-logo">
+                      <img src="Uovt.png" alt="University Logo" >
+                    </div>
+                    <div class="card-text">
+                      <span class="timeline-year">2026-present</span>
+                      <h3 class="timeline-title">University of Vocational Technology (UOVT)</h3>
+                      <h4 class="timeline-subtitle">Bachelor of Technology in Software and Intelligent Systems</h4>  
+                      <p>Currently pursuing my undergraduate degree, engaging in modern software engineering, intelligent systems, and technological innovation</p>         
+                    </div>
+                  </div>
+                </div>
 
-                                        <!-- 1. University (Present) -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-content">
-
-              <div class="card-logo">
-                <img src="Uovt.png" alt="University Logo" >
-              </div>
-
-              <div class="card-text">
-                 <span class="timeline-year">2026-present</span>
-                 <h3 class="timeline-title">University of Vocational Technology (UOVT)</h3>
-                 <h4 class="timeline-subtitle">Bachelor of Technology in Software and Intelligent Systems</h4>  
-                 <p>Currently pursuing my undergraduate degree, engaging in modern software engineering, intelligent systems, and technological innovation</p>         
-              </div>
+            <!-- 2. k.m.v (A/L) -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content hover-target">
+                  <div class="card-logo">
+                      <img src="Kmv.jpg" alt="Kothalawalapura MV Logo">
+                  </div>
+                  <div class="card-text">
+                      <span class="timeline-year">2021 - 2024</span>
+                      <h3 class="timeline-title">Kothalawalapura Maha Vidyalaya, Rathmalana</h3>
+                      <h4 class="timeline-subtitle">G.C.E. Advanced Level - Engineering Technology</h4>
+                      <p>Served as the Assistant Head Prefect and led the school media unit, developing strong leadership and teamwork skills alongside technical studies.</p>
+                  </div>
+                </div>
             </div>
-          </div>
-                                    <!-- 2. k.m.v (A/L) -->
-          <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      
-      <div class="timeline-content">
-        <div class="card-logo">
-          <img src="Kmv.jpg" alt="Kothalawalapura MV Logo">
-        </div>
-        <div class="card-text">
-          <span class="timeline-year">2021 - 2024</span>
-          <h3 class="timeline-title">Kothalawalapura Maha Vidyalaya, Rathmalana</h3>
-          <h4 class="timeline-subtitle">G.C.E. Advanced Level - Engineering Technology</h4>
-          <p>Served as the Assistant Head Prefect and led the school media unit, developing strong leadership and teamwork skills alongside technical studies.</p>
-        </div>
-      </div>
-    </div>
-                                            <!-- 3. R.M.C  (O/L) -->
-    
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      
-      <div class="timeline-content">
-        <div class="card-logo">
-         
-          <img src="rmc.jpg" alt="Rawatawatta Methodist Logo">
-        </div>
-        <div class="card-text">
-          <span class="timeline-year">2011 - 2020</span>
-          <h3 class="timeline-title">Rawatawatta Methodist College</h3>
-          <h4 class="timeline-subtitle">G.C.E. Ordinary Level</h4>
-          <p>Actively involved as a student leader, class leader, and member of the school media unit and innovation team.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-   </section>
+
+            <!-- 3. R.M.C  (O/L) -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content hover-target">
+                    <div class="card-logo">
+                        <img src="rmc.jpg" alt="Rawatawatta Methodist Logo">
+                    </div>
+                    <div class="card-text">
+                      <span class="timeline-year">2011 - 2020</span>
+                      <h3 class="timeline-title">Rawatawatta Methodist College</h3>
+                      <h4 class="timeline-subtitle">G.C.E. Ordinary Level</h4>
+                      <p>Actively involved as a student leader, class leader, and member of the school media unit and innovation team.</p>
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </section>
         
                           
-                                                                          <!-- Contact -->
-<section id="contact" class="contact-section">
-  <h2 class="section-title">Get In Touch</h2>
+     <!-- Contact -->
+        <section id="contact" class="contact-section reveal">
+            <h2 class="section-title">Get In Touch</h2>
   
-  <div class="contact-container">
-    
-    
-    <div class="contact-info">
-      <h3>Let's Connect</h3>
-      <p>I'm currently looking for new opportunities and industrial training. Whether you have a question or just want to say hi, feel free to reach out!</p>
-      
-      <div class="info-list">
-      
-        <div class="info-item">
-          <i class="fa-solid fa-phone"></i>
-          <span>+94 74 013 7867</span>
-        </div>
+              <div class="contact-container">
+              <div class="contact-info">
+                      <h3>Let's Connect</h3>
+                      <p>I'm currently looking for new opportunities and industrial training. Whether you have a question or just want to say hi, feel free to reach out!</p>
+       
+                     <div class="info-list">
+                        <div class="info-item">
+                              <i class="fa-solid fa-phone"></i>
+                              <span>+94 74 013 7867</span>
+                        </div>
         
-        <!-- Email -->
-        <div class="info-item">
-          <i class="fa-solid fa-envelope"></i>
-          <span>lakshantharindupeiris@gmail.com</span>
-        </div>
+                        <!-- Email -->
+                        <div class="info-item">
+                             <i class="fa-solid fa-envelope"></i>
+                             <span>lakshantharindupeiris@gmail.com</span>
+                        </div>
         
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/lakshantharindupeiris" class="info-item link-item">
-          <i class="devicon-linkedin-plain colored"></i>
-          <span>LinkedIn</span>
-        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/lakshantharindupeiris" class="info-item link-item">
+                               <i class="devicon-linkedin-plain colored"></i>
+                               <span>LinkedIn</span>
+                        </a>
         
-        <!-- GitHub -->
-        <a href="https://github.com/lakshan-tharindu" class="info-item link-item">
-          <i class="devicon-github-original"></i>
-          <span>GitHub Profile</span>
-        </a>
-      </div>
-    </div>
+                        <!-- GitHub -->
+                        <a href="https://github.com/lakshan-tharindu" class="info-item link-item">
+                               <i class="devicon-github-original"></i>
+                               <span>GitHub Profile</span>
+                        </a>
+                    </div>
+                </div>
 
-    
-    <div class="contact-form-box">
-     
-      <form action="https://formspree.io/f/xaeekzov" method="POST" class="contact-form">
+                    <div class="contact-form-box reval">
+                         <form action="https://formspree.io/f/xaeekzov" method="POST" class="contact-form">
+                              <div class="input-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                              </div>
+                              <div class="input-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                              </div>
+                              <div class="input-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                              </div>
+                              <button type="submit" class="submit-btn">
+                                   Send Message <i class="fa-solid fa-paper-plane"></i>
+                              </button>
+                          </form>
+                     </div>
+                  </div>
+          </section>
         
-        <div class="input-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="John Doe" required>
-        </div>
-        
-        <div class="input-group">
-          <label for="email">Your Email</label>
-          <input type="email" id="email" name="email" placeholder="john@example.com" required>
-        </div>
-        
-        <div class="input-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
-        </div>
-        
-        <button type="submit" class="submit-btn">
-          Send Message <i class="fa-solid fa-paper-plane"></i>
-        </button>
-      </form>
-    </div>
-
-  </div>
-</section>
-        
-   
-       <script src="script.js"></script>      
+        <script src="script.js"></script>      
 </body>
 </html>
