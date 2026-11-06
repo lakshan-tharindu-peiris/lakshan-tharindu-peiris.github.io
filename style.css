@@ -192,7 +192,199 @@ p {
   opacity: 0.8;
   transform: scale(1.05);
 }
+                                                  /* Aboyt Me*/
+/* --- ප්‍රධාන Layout එක --- */
+.about-clean-section {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  scroll-margin-top: 100px;
+}
 
+.about-clean-container {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.about-image-side {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Code Editor එක වටා ඇති ආලෝකය */
+.image-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: linear-gradient(110deg, #00f0ff, #ff007f);
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.3;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* --- Code Editor Window සහ Python වර්ණ --- */
+.code-window {
+  width: 100%;
+  max-width: 450px;
+  background: #1e1e1e;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.window-header {
+  background: #2d2d2d;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.window-dots { display: flex; gap: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.close { background: #ff5f56; }
+.dot.minimize { background: #ffbd2e; }
+.dot.maximize { background: #27c93f; }
+
+.window-title {
+  color: #8b8e99;
+  font-size: 0.85rem;
+  flex-grow: 1;
+  text-align: center;
+  margin-right: 44px;
+}
+
+.window-body {
+  padding: 25px 20px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #d4d4d4;
+}
+
+/* Python Syntax Highlighting */
+.py-keyword { color: #569cd6; font-weight: bold; }
+.py-class { color: #4ec9b0; }
+.py-func { color: #dcdcaa; }
+.py-string { color: #ce9178; }
+
+/* --- Typing Animation (අකුරු ලියවෙන කොටස) --- */
+.type-line {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-right: none; 
+}
+
+/* පේළියෙන් පේළියට වෙලාව (Delay) ලබා දීම */
+.delay-1 { animation: typing 0.8s steps(30, end) 0.5s forwards; }
+.delay-2 { animation: typing 0.8s steps(30, end) 1.5s forwards; }
+.delay-3 { animation: typing 0.8s steps(30, end) 2.5s forwards; }
+.delay-4 { animation: typing 1s steps(40, end) 3.5s forwards; }
+.delay-5 { animation: typing 1s steps(40, end) 4.7s forwards; }
+.delay-6 { animation: typing 0.8s steps(30, end) 5.9s forwards; }
+.delay-7 { animation: typing 0.1s steps(30, end) 6.9s forwards; }
+.delay-8 { animation: typing 0.8s steps(30, end) 7.2s forwards; }
+.delay-9 { animation: typing 1.2s steps(40, end) 8.2s forwards; }
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* ලියවෙන කොට දිලිසෙන කර්සර් එක (Blinking Cursor) */
+.cursor {
+  animation: blink 1s step-end infinite;
+  color: #fff;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* --- දකුණු පස (Text & Button) --- */
+.about-text-side {
+  flex: 1.2;
+}
+
+.about-text-side h3 {
+  font-size: 2.2rem;
+  color: #fff;
+  margin: 0 0 5px 0;
+}
+
+.highlight-name {
+  background: linear-gradient(110deg, #00f0ff, #ff007f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.role-title {
+  color: #61dafb;
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin: 0 0 25px 0;
+  letter-spacing: 1px;
+}
+
+.about-text-side p {
+  color: #a0a5b5;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-actions {
+  margin-top: 35px;
+}
+
+.btn-download-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(110deg, #00f0ff, #007acc);
+  color: #0b0c10;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-download-cv:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 240, 255, 0.4);
+}
+
+/* ෆෝන් එකකින් බලන විට (Mobile Responsive) */
+@media (max-width: 900px) {
+  .about-clean-container {
+    flex-direction: column;
+  }
+  .about-text-side {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .about-text-side p {
+    text-align: justify;
+  }
+}
                                     /* Custom Cursor Styles */
 .cursor-dot {
   width: 10px;
