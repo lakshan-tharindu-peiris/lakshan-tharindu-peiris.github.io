@@ -9,11 +9,12 @@ let textIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
 const typeWriterElement = document.getElementById("typewriter-text");
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function typeWriter() {
-  if (!typeWriterElement) return;
+  if (!typeWriterElement || reducedMotion) return;
   const currentText = textArray[textIndex];
-  
+
   if (isDeleting) {
     typeWriterElement.textContent = currentText.substring(0, charIndex - 1);
     charIndex--;
@@ -35,24 +36,34 @@ function typeWriter() {
 
   setTimeout(typeWriter, typingSpeed);
 }
-typeWriter();
+
+if (reducedMotion && typeWriterElement) {
+  typeWriterElement.textContent = textArray[0];
+} else {
+  typeWriter();
+}
 
 // 2. Custom Cursor Logic
 const cursorDot = document.getElementById('cursor-dot');
 const cursorOutline = document.getElementById('cursor-outline');
+const supportsCustomCursor = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 let mouseX = 0, mouseY = 0;
 let outlineX = 0, outlineY = 0;
 
-window.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  
-  if (cursorDot) {
-    cursorDot.style.left = `${mouseX}px`;
-    cursorDot.style.top = `${mouseY}px`;
-  }
-});
+if (supportsCustomCursor) {
+  document.body.classList.add('custom-cursor');
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    if (cursorDot) {
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+    }
+  });
+}
 
 function animateCursor() {
   if (cursorOutline) {
@@ -62,23 +73,27 @@ function animateCursor() {
     cursorOutline.style.left = `${outlineX}px`;
     cursorOutline.style.top = `${outlineY}px`;
   }
-  requestAnimationFrame(animateCursor);
+  if (supportsCustomCursor) requestAnimationFrame(animateCursor);
 }
-animateCursor();
+if (supportsCustomCursor) animateCursor();
 
 // Dynamic Mouse Target Hover Events
-document.addEventListener('mouseover', (e) => {
-  if (e.target.closest('.hover-target') || e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
-    document.body.classList.add('hovered');
-  } else {
-    document.body.classList.remove('hovered');
-  }
-});
+if (supportsCustomCursor) {
+  document.addEventListener('mouseover', (e) => {
+    if (!(e.target instanceof Element)) return;
+
+    if (e.target.closest('.hover-target') || e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
+      document.body.classList.add('hovered');
+    } else {
+      document.body.classList.remove('hovered');
+    }
+  });
+}
 
 // 3. Interactive Floating Particle Canvas
 const canvas = document.getElementById('bgCanvas');
-if (canvas) {
-    const ctx = canvas.getContext('2d');
+const ctx = canvas && canvas.getContext('2d');
+if (canvas && ctx && !reducedMotion) {
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
 
@@ -171,8 +186,11 @@ const revealOptions = {
     threshold: 0.15
 };
 
-const observer = new IntersectionObserver(revealCallback, revealOptions);
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(revealCallback, revealOptions);
+    document.body.classList.add('js-reveal');
 
-document.querySelectorAll('.reveal').forEach(el => {
-    observer.observe(el);
-});
+    document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+    });
+}
