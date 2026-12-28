@@ -1,4 +1,11 @@
+<<<<<<< HEAD
 User-agent: *
 Allow: /
 
 Sitemap: https://lakshan-tharindu-peiris.github.io/sitemap.xml
+=======
+User-agent: *
+Allow: /
+
+Sitemap: https://lakshan-tharindu.github.io/my_protfolio/sitemap.xml
+>>>>>>> eea08fde05336c6f4846ff163a90b4b6e7b652d0
